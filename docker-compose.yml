@@ -1,6 +1,6 @@
 services:
   rest-data-collector:
-    build: .
+    image: ${REST_DATA_COLLECTOR_IMAGE:-ghcr.io/your-github-owner/rest_data_collector:latest}
     ports:
       - "8000:8000"
     env_file:

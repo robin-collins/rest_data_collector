@@ -1,0 +1,6 @@
+services:
+  rest-data-collector:
+    image: rest-data-collector:local
+    build:
+      context: .
+      dockerfile: Dockerfile
