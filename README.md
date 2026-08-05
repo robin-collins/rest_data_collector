@@ -74,4 +74,11 @@ curl -X POST http://localhost:8000/append \
 ```
 
 The service creates or appends to `./output_folder/example.txt` on the host.
-Filenames must be simple file names without path separators to prevent writing outside the mounted output directory.
+
+Schema and safety rules enforced by the API:
+
+- Request bodies may contain only `filename` and `writable_data`; unknown fields are rejected.
+- `filename` must be 1-128 characters, start with an ASCII letter or number, and contain only ASCII letters, numbers, dots, underscores, and hyphens. Path separators, traversal segments, hidden-file style leading dots, spaces, and other characters are rejected.
+- `writable_data` must be non-empty UTF-8 text and no more than 1,000,000 characters per request.
+- API keys are compared using constant-time comparison.
+- The append path refuses directory targets and, where the operating system supports it, symbolic-link targets.
